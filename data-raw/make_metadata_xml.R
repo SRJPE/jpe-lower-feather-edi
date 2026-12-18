@@ -151,9 +151,9 @@ eml <- list(packageId = current_edi_number,
 
 EML::write_eml(eml, paste0(current_edi_number, ".xml"))
 
-message("EML Metadata generated!")
+message("EML Metadata generated")
 print(paste0("Current EDI Number:", current_edi_number))
 EMLaide::update_edi_package(api_key=secret_edi_api_key,
                             eml_file_path = paste0(getwd(), "/", current_edi_number, ".xml"),
-                            existing_package_identifier = paste0("edi.", previous_edi_id, ".", previous_edi_ver),
+                            existing_package_identifier = paste0("edi.",previous_edi_id, ".", previous_edi_ver, ".xml"),
                             environment = "production")
